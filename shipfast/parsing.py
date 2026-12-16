@@ -11,6 +11,9 @@ def parse_amount(value) -> Decimal | None:
     if value is None:
         return None
 
+    if isinstance(value, (int, Decimal)):
+        return Decimal(value).quantize(Decimal("0.01"))
+
     text = str(value).strip().lower()
     if text in {"", "none", "n/a", "na", "null", "-"}:
         return None
