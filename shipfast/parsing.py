@@ -17,8 +17,9 @@ def parse_amount(value) -> Decimal | None:
     text = str(value).strip().lower()
     if text in {"", "none", "n/a", "na", "null", "-"}:
         return None
-
-    raise NotImplementedError
+    for belgi in [" ", "\u00a0", "\u202f", "\u2009", "$", "so'm", "som", "uzs", "usd", "kzt"]:
+        text = text.replace(belgi, "")
+    return text
 
 
 def parse_datetime(value) -> dt.datetime | None:
