@@ -19,7 +19,11 @@ def parse_amount(value) -> Decimal | None:
         return None
     for belgi in [" ", "\u00a0", "\u202f", "\u2009", "$", "so'm", "som", "uzs", "usd", "kzt"]:
         text = text.replace(belgi, "")
-    return text
+    negative = False
+    if text.startswith("-"):
+        negative = True
+        text = text[1:]
+    return negative, text
 
 
 def parse_datetime(value) -> dt.datetime | None:
